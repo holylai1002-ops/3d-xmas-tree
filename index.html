@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-HK">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>圣诞树 - 手势控制</title>
+    <title>聖誕樹 - 手勢控制</title>
     <style>
+        :root { --accent: #d4af37; --accent-rgb: 212, 175, 55; --glow: rgba(252, 238, 167, 0.6); --title-to: #eebb66; }
         * { -webkit-tap-highlight-color: transparent; }
         body { margin: 0; overflow: hidden; background-color: #000000; font-family: 'Times New Roman', serif; touch-action: none; }
         html, body { width: 100%; height: 100%; }
@@ -29,12 +30,12 @@
             transition: opacity 0.8s ease-out;
         }
         .loader-text {
-            color: #d4af37; font-size: 14px; letter-spacing: 4px; margin-top: 20px;
+            color: var(--accent); font-size: 14px; letter-spacing: 4px; margin-top: 20px;
             text-transform: uppercase; font-weight: 100;
         }
         .spinner {
-            width: 40px; height: 40px; border: 1px solid rgba(212, 175, 55, 0.2); 
-            border-top: 1px solid #d4af37; border-radius: 50%; 
+            width: 40px; height: 40px; border: 1px solid rgba(var(--accent-rgb), 0.2); 
+            border-top: 1px solid var(--accent); border-radius: 50%; 
             animation: spin 1s linear infinite;
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
@@ -43,8 +44,8 @@
         h1 { 
             color: #fceea7; font-size: 32px; margin: 0; font-weight: 400; 
             letter-spacing: 4px; 
-            text-shadow: 0 0 50px rgba(252, 238, 167, 0.6); 
-            background: linear-gradient(to bottom, #fff, #eebb66);
+            text-shadow: 0 0 50px var(--glow); 
+            background: linear-gradient(to bottom, #fff, var(--title-to));
             -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
             font-family: 'Cinzel', 'Times New Roman', serif;
             opacity: 0.9;
@@ -58,8 +59,8 @@
         }
         .upload-btn {
             background: rgba(20, 20, 20, 0.6); 
-            border: 1px solid rgba(212, 175, 55, 0.4); 
-            color: #d4af37; 
+            border: 1px solid rgba(var(--accent-rgb), 0.4); 
+            color: var(--accent); 
             padding: 10px 20px; 
             cursor: pointer; 
             text-transform: uppercase; 
@@ -70,11 +71,11 @@
             backdrop-filter: blur(5px);
         }
         .upload-btn:active { 
-            background: #d4af37; 
+            background: var(--accent); 
             color: #000; 
         }
         .hint-text {
-            color: rgba(212, 175, 55, 0.6);
+            color: rgba(var(--accent-rgb), 0.6);
             font-size: 10px;
             margin-top: 10px;
             letter-spacing: 1px;
@@ -92,8 +93,8 @@
         }
         .camera-btn {
             background: rgba(20, 20, 20, 0.6);
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            color: #d4af37;
+            border: 1px solid rgba(var(--accent-rgb), 0.4);
+            color: var(--accent);
             width: 44px;
             height: 44px;
             border-radius: 50%;
@@ -105,7 +106,7 @@
             padding: 0;
             backdrop-filter: blur(5px);
         }
-        .camera-btn.active { background: rgba(212, 175, 55, 0.85); color: #000; }
+        .camera-btn.active { background: rgba(var(--accent-rgb), 0.85); color: #000; }
 
         /* 手势状态 */
         .gesture-status {
@@ -113,11 +114,11 @@
             top: calc(16px + env(safe-area-inset-top));
             left: calc(16px + env(safe-area-inset-left));
             z-index: 20;
-            color: rgba(212, 175, 55, 0.8);
+            color: rgba(var(--accent-rgb), 0.8);
             font-size: 11px;
             letter-spacing: 1px;
             background: rgba(0,0,0,0.5);
-            border: 1px solid rgba(212, 175, 55, 0.25);
+            border: 1px solid rgba(var(--accent-rgb), 0.25);
             border-radius: 14px;
             padding: 6px 12px;
             max-width: 45vw;
@@ -137,8 +138,8 @@
         }
         .mode-btn {
             background: rgba(20, 20, 20, 0.6);
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            color: #d4af37;
+            border: 1px solid rgba(var(--accent-rgb), 0.4);
+            color: var(--accent);
             min-width: 64px; height: 44px;
             padding: 0 14px;
             border-radius: 22px;
@@ -149,8 +150,8 @@
             backdrop-filter: blur(5px);
             transition: background 0.3s, color 0.3s;
         }
-        .mode-btn.active { background: #d4af37; color: #000; }
-        @media (hover: hover) { .mode-btn:hover, .camera-btn:hover { border-color: #d4af37; } }
+        .mode-btn.active { background: var(--accent); color: #000; }
+        @media (hover: hover) { .mode-btn:hover, .camera-btn:hover { border-color: var(--accent); } }
 
         /* 手势提示框 */
         .gesture-hint {
@@ -158,7 +159,7 @@
             top: calc(70px + env(safe-area-inset-top));
             left: calc(16px + env(safe-area-inset-left));
             background: rgba(0, 0, 0, 0.7);
-            border: 1px solid rgba(212, 175, 55, 0.3);
+            border: 1px solid rgba(var(--accent-rgb), 0.3);
             border-radius: 8px;
             padding: 10px 15px;
             z-index: 15;
@@ -166,9 +167,50 @@
             transition: opacity 0.3s;
         }
         .gesture-hint.hidden { opacity: 0; pointer-events: none; }
+
+        /* 语言 / 灯光装饰 设置面板 */
+        .panel {
+            position: absolute;
+            top: calc(16px + env(safe-area-inset-top));
+            right: calc(72px + env(safe-area-inset-right));
+            z-index: 25;
+            background: rgba(10, 10, 10, 0.88);
+            border: 1px solid rgba(var(--accent-rgb), 0.35);
+            border-radius: 12px;
+            padding: 12px 14px;
+            backdrop-filter: blur(8px);
+            color: var(--accent);
+            width: 260px;
+            max-width: calc(100vw - 100px);
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+            box-sizing: border-box;
+            pointer-events: auto;
+            font-family: system-ui, -apple-system, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+        }
+        .panel.hidden { display: none; }
+        .panel h3 { font-size: 11px; letter-spacing: 2px; opacity: 0.75; margin: 2px 0 8px; font-weight: 400; }
+        .chip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+        .chip-grid.single { grid-template-columns: 1fr; margin-bottom: 0; }
+        .chip-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+        .chip {
+            background: rgba(20, 20, 20, 0.6);
+            border: 1px solid rgba(var(--accent-rgb), 0.4);
+            color: var(--accent);
+            min-height: 38px; padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 12px; font-family: inherit;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            transition: background 0.3s, color 0.3s;
+            text-align: center;
+        }
+        .chip.active { background: var(--accent); color: #000; }
+        .chip .swatch { width: 12px; height: 12px; border-radius: 50%; flex: none; border: 1px solid rgba(255,255,255,0.5); }
+        .panel-note { font-size: 10px; opacity: 0.6; margin: -4px 0 0; }
         .loader-error { color: #e88; font-size: 12px; margin-top: 16px; max-width: 80vw; text-align: center; line-height: 1.6; }
         .gesture-item {
-            color: rgba(212, 175, 55, 0.9);
+            color: rgba(var(--accent-rgb), 0.9);
             font-size: 11px;
             margin: 4px 0;
             display: flex;
@@ -192,13 +234,14 @@
 
         /* 响应式：手机竖屏 */
         @media screen and (max-width: 480px) {
-            h1 { font-size: 26px; letter-spacing: 2px; }
+            h1 { font-size: 22px; letter-spacing: 2px; }
             #ui-layer { padding-top: calc(70px + env(safe-area-inset-top)); }
             .upload-btn { padding: 8px 16px; font-size: 10px; }
             .gesture-hint { max-width: 200px; padding: 8px 12px; top: auto; bottom: calc(80px + env(safe-area-inset-bottom)); }
             .gesture-item { font-size: 11px; }
             .mode-bar { gap: 6px; }
             .mode-btn { min-width: 0; padding: 0 12px; font-size: 12px; }
+            .panel { width: 230px; }
         }
 
         /* 响应式：手机横屏 */
@@ -232,7 +275,7 @@
 
     <div id="loader">
         <div class="spinner"></div>
-        <div class="loader-text">加载中...</div>
+        <div class="loader-text" data-i18n="loading">載入中...</div>
     </div>
 
     <div id="canvas-container"></div>
@@ -242,38 +285,163 @@
         
         <div class="upload-wrapper">
             <label class="upload-btn">
-                添加照片
+                <span data-i18n="addPhotos">添加相片</span>
                 <input type="file" id="file-input" multiple accept="image/*">
             </label>
-            <div class="hint-text">使用手势控制圣诞树</div>
+            <div class="hint-text" data-i18n="hint">用手勢控制聖誕樹</div>
         </div>
     </div>
 
-    <div class="gesture-status" id="gesture-status" title="点击开启/重试手势识别">✋ 手势识别准备中…</div>
+    <div class="gesture-status" id="gesture-status" data-i18n-title="tStatus">✋</div>
 
     <div class="camera-selector">
-        <button class="camera-btn" id="help-toggle" title="手势说明" aria-label="手势说明">?</button>
-        <button class="camera-btn" id="camera-switch" title="切换前/后摄像头" aria-label="切换摄像头">🔄</button>
+        <button class="camera-btn" id="lang-toggle" data-i18n-title="tLang">🌐</button>
+        <button class="camera-btn" id="theme-toggle" data-i18n-title="tTheme">✨</button>
+        <button class="camera-btn" id="help-toggle" data-i18n-title="tHelp">?</button>
+        <button class="camera-btn" id="camera-switch" data-i18n-title="tCam">🔄</button>
+    </div>
+
+    <!-- 语言面板 -->
+    <div class="panel hidden" id="lang-panel">
+        <h3 data-i18n="hLang">語言</h3>
+        <div class="chip-grid single">
+            <button class="chip" data-lang="zh-Hant">繁體中文</button>
+            <button class="chip" data-lang="zh-Hans">简体中文</button>
+            <button class="chip" data-lang="en">English</button>
+        </div>
+    </div>
+
+    <!-- 灯光配色 + 装饰面板 -->
+    <div class="panel hidden" id="theme-panel">
+        <h3 data-i18n="hTheme">燈光配色</h3>
+        <div class="chip-grid" id="theme-chips">
+            <button class="chip" data-theme="gold"><span class="swatch" style="background:#ffd966"></span><span data-i18n="thGold">經典金光</span></button>
+            <button class="chip" data-theme="purple"><span class="swatch" style="background:#b98cff"></span><span data-i18n="thPurple">紫晶</span></button>
+            <button class="chip" data-theme="pink"><span class="swatch" style="background:#ff8fc0"></span><span data-i18n="thPink">粉櫻</span></button>
+            <button class="chip" data-theme="ice"><span class="swatch" style="background:#8fd8ff"></span><span data-i18n="thIce">冰藍</span></button>
+        </div>
+        <h3 data-i18n="hBright">亮度</h3>
+        <div class="chip-grid three" id="bright-chips">
+            <button class="chip" data-bright="low">🔅 <span data-i18n="brLow">低</span></button>
+            <button class="chip" data-bright="medium">🔆 <span data-i18n="brMed">中</span></button>
+            <button class="chip" data-bright="high">☀️ <span data-i18n="brHigh">高</span></button>
+        </div>
+        <h3 data-i18n="hDeco">裝飾（可多選）</h3>
+        <div class="chip-grid" id="deco-chips">
+            <button class="chip" data-deco="gifts">🎁 <span data-i18n="dGifts">經典禮物</span></button>
+            <button class="chip" data-deco="cane">🍬 <span data-i18n="dCane">拐杖糖</span></button>
+            <button class="chip" data-deco="bell">🔔 <span data-i18n="dBell">鈴鐺</span></button>
+            <button class="chip" data-deco="snowman">⛄ <span data-i18n="dSnowman">雪人</span></button>
+            <button class="chip" data-deco="rudolph">🦌 <span data-i18n="dRudolph">馴鹿魯道夫</span></button>
+            <button class="chip" data-deco="santa">🎅 <span data-i18n="dSanta">聖誕老人</span></button>
+            <button class="chip" data-deco="ginger">🍪 <span data-i18n="dGinger">薑餅人</span></button>
+            <button class="chip" data-deco="stocking">🧦 <span data-i18n="dStocking">聖誕襪</span></button>
+            <button class="chip" data-deco="hat">🎄 <span data-i18n="dHat">聖誕帽</span></button>
+        </div>
     </div>
 
     <div class="mode-bar">
-        <button class="mode-btn active" data-mode="TREE">🎄 树形</button>
-        <button class="mode-btn" data-mode="SCATTER">✨ 散开</button>
-        <button class="mode-btn" data-mode="FOCUS">🖼️ 照片</button>
-        <button class="mode-btn active" id="snow-toggle">❄️ 雪花</button>
+        <button class="mode-btn active" data-mode="TREE">🎄 <span data-i18n="modeTree">樹形</span></button>
+        <button class="mode-btn" data-mode="SCATTER">💫 <span data-i18n="modeScatter">散開</span></button>
+        <button class="mode-btn" data-mode="FOCUS">🖼️ <span data-i18n="modePhoto">相片</span></button>
+        <button class="mode-btn active" id="snow-toggle">❄️ <span data-i18n="modeSnow">雪花</span></button>
     </div>
 
     <div class="gesture-hint" id="gesture-hint">
-        <div class="gesture-item"><span class="gesture-icon">🖐️</span> 张开手掌 - 散开模式</div>
-        <div class="gesture-item"><span class="gesture-icon">✊</span> 握拳 - 树形模式</div>
-        <div class="gesture-item"><span class="gesture-icon">👌</span> OK手势 - 聚焦照片</div>
-        <div class="gesture-item"><span class="gesture-icon">👍</span> 点赞 - 切换雪花</div>
-        <div class="gesture-item"><span class="gesture-icon">🤙</span> 打电话 - 放大</div>
-        <div class="gesture-item"><span class="gesture-icon">👋</span> 挥手 - 缩小</div>
+        <div class="gesture-item"><span class="gesture-icon">🖐️</span> <span data-i18n="gOpen"></span></div>
+        <div class="gesture-item"><span class="gesture-icon">✊</span> <span data-i18n="gFist"></span></div>
+        <div class="gesture-item"><span class="gesture-icon">👌</span> <span data-i18n="gOk"></span></div>
+        <div class="gesture-item"><span class="gesture-icon">👍</span> <span data-i18n="gThumb"></span></div>
+        <div class="gesture-item"><span class="gesture-icon">🤙</span> <span data-i18n="gCall"></span></div>
+        <div class="gesture-item"><span class="gesture-icon">👋</span> <span data-i18n="gWave"></span></div>
     </div>
 
     <!-- 隐藏的视频元素用于手势识别 -->
     <video id="webcam" autoplay playsinline muted style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;"></video>
+
+    <!-- 多语言：繁体中文（默认）/ 简体中文 / English -->
+    <script>
+        (function () {
+            var DICT = {
+                'zh-Hant': {
+                    pageTitle: '聖誕樹 - 手勢控制', loading: '載入中...', addPhotos: '添加相片', hint: '用手勢控制聖誕樹',
+                    modeTree: '樹形', modeScatter: '散開', modePhoto: '相片', modeSnow: '雪花',
+                    gOpen: '張開手掌 - 散開', gFist: '握拳 - 樹形', gOk: 'OK 手勢 - 聚焦相片',
+                    gThumb: '讚好 - 開關雪花', gCall: '打電話手勢 - 放大', gWave: '揮手 - 縮小',
+                    tStatus: '點擊開啟 / 重試手勢識別', tLang: '語言', tTheme: '燈光與裝飾', tHelp: '手勢說明', tCam: '切換前 / 後鏡頭',
+                    hLang: '語言', hTheme: '燈光配色', hDeco: '裝飾（可多選）', hBright: '亮度', brLow: '低', brMed: '中', brHigh: '高',
+                    thGold: '經典金光', thPurple: '紫晶', thPink: '粉櫻', thIce: '冰藍',
+                    dGifts: '經典禮物', dCane: '拐杖糖', dBell: '鈴鐺', dSnowman: '雪人', dRudolph: '馴鹿魯道夫',
+                    dSanta: '聖誕老人', dGinger: '薑餅人', dStocking: '聖誕襪', dHat: '聖誕帽',
+                    stPreparing: '✋ 手勢識別準備中…', stNeedHttps: '👆 用觸控 / 滑鼠操作（手勢需 HTTPS）',
+                    stLoadingModel: '✋ 正在載入手勢模型…', stAllowCam: '📷 請允許使用相機…',
+                    stActive: '✋ 手勢識別中', stActiveFront: '✋ 手勢識別中（前鏡頭）', stActiveBack: '✋ 手勢識別中（後鏡頭）',
+                    stCamFail: '⚠️ 無法開啟相機，點此重試', stLoadFail: '⚠️ 手勢載入失敗，點此重試',
+                    errLoad: '載入失敗：', errScript: '腳本無法載入', errSlow: '載入時間過長，可能無法連線 cdn.jsdelivr.net。',
+                    errCheck: '請檢查網絡後重新整理頁面。', errInit: '初始化失敗：', errWebgl: '（裝置可能不支援 WebGL）'
+                },
+                'zh-Hans': {
+                    pageTitle: '圣诞树 - 手势控制', loading: '加载中...', addPhotos: '添加照片', hint: '使用手势控制圣诞树',
+                    modeTree: '树形', modeScatter: '散开', modePhoto: '照片', modeSnow: '雪花',
+                    gOpen: '张开手掌 - 散开', gFist: '握拳 - 树形', gOk: 'OK 手势 - 聚焦照片',
+                    gThumb: '点赞 - 开关雪花', gCall: '打电话手势 - 放大', gWave: '挥手 - 缩小',
+                    tStatus: '点击开启 / 重试手势识别', tLang: '语言', tTheme: '灯光与装饰', tHelp: '手势说明', tCam: '切换前 / 后摄像头',
+                    hLang: '语言', hTheme: '灯光配色', hDeco: '装饰（可多选）', hBright: '亮度', brLow: '低', brMed: '中', brHigh: '高',
+                    thGold: '经典金光', thPurple: '紫晶', thPink: '粉樱', thIce: '冰蓝',
+                    dGifts: '经典礼物', dCane: '拐杖糖', dBell: '铃铛', dSnowman: '雪人', dRudolph: '驯鹿鲁道夫',
+                    dSanta: '圣诞老人', dGinger: '姜饼人', dStocking: '圣诞袜', dHat: '圣诞帽',
+                    stPreparing: '✋ 手势识别准备中…', stNeedHttps: '👆 用触摸 / 鼠标控制（手势需 HTTPS）',
+                    stLoadingModel: '✋ 正在加载手势模型…', stAllowCam: '📷 请允许使用摄像头…',
+                    stActive: '✋ 手势识别中', stActiveFront: '✋ 手势识别中（前置）', stActiveBack: '✋ 手势识别中（后置）',
+                    stCamFail: '⚠️ 无法打开摄像头，点此重试', stLoadFail: '⚠️ 手势加载失败，点此重试',
+                    errLoad: '加载失败：', errScript: '脚本无法加载', errSlow: '加载时间过长，可能无法访问 cdn.jsdelivr.net。',
+                    errCheck: '请检查网络后刷新页面。', errInit: '初始化失败：', errWebgl: '（设备可能不支持 WebGL）'
+                },
+                'en': {
+                    pageTitle: 'Christmas Tree - Hand Gestures', loading: 'Loading...', addPhotos: 'Add photos', hint: 'Control the tree with hand gestures',
+                    modeTree: 'Tree', modeScatter: 'Scatter', modePhoto: 'Photo', modeSnow: 'Snow',
+                    gOpen: 'Open palm – scatter', gFist: 'Fist – tree', gOk: 'OK sign – show a photo',
+                    gThumb: 'Thumbs up – snow on/off', gCall: 'Call sign – zoom in', gWave: 'Wave – zoom out',
+                    tStatus: 'Tap to start / retry hand gestures', tLang: 'Language', tTheme: 'Lights & decorations', tHelp: 'Gesture guide', tCam: 'Switch front / back camera',
+                    hLang: 'Language', hTheme: 'Light colours', hDeco: 'Decorations (pick any)', hBright: 'Brightness', brLow: 'Low', brMed: 'Medium', brHigh: 'High',
+                    thGold: 'Classic gold', thPurple: 'Amethyst', thPink: 'Sakura pink', thIce: 'Ice blue',
+                    dGifts: 'Gifts', dCane: 'Candy canes', dBell: 'Bells', dSnowman: 'Snowmen', dRudolph: 'Rudolph',
+                    dSanta: 'Santa', dGinger: 'Gingerbread', dStocking: 'Stockings', dHat: 'Santa hats',
+                    stPreparing: '✋ Getting hand gestures ready…', stNeedHttps: '👆 Use touch / mouse (gestures need HTTPS)',
+                    stLoadingModel: '✋ Loading hand model…', stAllowCam: '📷 Please allow the camera…',
+                    stActive: '✋ Hand gestures on', stActiveFront: '✋ Hand gestures on (front)', stActiveBack: '✋ Hand gestures on (back)',
+                    stCamFail: '⚠️ Camera unavailable – tap to retry', stLoadFail: '⚠️ Gestures failed to load – tap to retry',
+                    errLoad: 'Failed to load: ', errScript: 'script could not load', errSlow: 'Loading is taking too long – cdn.jsdelivr.net may be unreachable.',
+                    errCheck: 'Check your connection and reload the page.', errInit: 'Failed to start: ', errWebgl: ' (this device may not support WebGL)'
+                }
+            };
+            var saved = null;
+            try { saved = localStorage.getItem('xmas.lang'); } catch (e) {}
+            var I18N = window.I18N = {
+                lang: DICT[saved] ? saved : 'zh-Hant',
+                t: function (key) { return (DICT[I18N.lang] && DICT[I18N.lang][key]) || DICT['zh-Hant'][key] || key; },
+                listeners: [],
+                apply: function () {
+                    document.documentElement.lang = I18N.lang === 'en' ? 'en' : I18N.lang === 'zh-Hans' ? 'zh-CN' : 'zh-HK';
+                    document.title = I18N.t('pageTitle');
+                    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = I18N.t(el.getAttribute('data-i18n')); });
+                    document.querySelectorAll('[data-i18n-title]').forEach(function (el) {
+                        var v = I18N.t(el.getAttribute('data-i18n-title'));
+                        el.title = v; el.setAttribute('aria-label', v);
+                    });
+                    document.querySelectorAll('[data-lang]').forEach(function (el) { el.classList.toggle('active', el.getAttribute('data-lang') === I18N.lang); });
+                    I18N.listeners.forEach(function (fn) { fn(); });
+                },
+                set: function (lang) {
+                    if (!DICT[lang]) return;
+                    I18N.lang = lang;
+                    try { localStorage.setItem('xmas.lang', lang); } catch (e) {}
+                    I18N.apply();
+                }
+            };
+            I18N.apply();
+        })();
+    </script>
 
     <!-- 模块脚本加载失败（网络问题 / 浏览器太旧）时的兜底提示 -->
     <script>
@@ -282,15 +450,17 @@
             if (!loader || loader.querySelector('.loader-error')) return;
             var d = document.createElement('div');
             d.className = 'loader-error';
-            d.innerHTML = msg + '<br>请检查网络后刷新页面。';
+            d.textContent = msg;
+            d.appendChild(document.createElement('br'));
+            d.appendChild(document.createTextNode(I18N.t('errCheck')));
             loader.appendChild(d);
         };
         window.addEventListener('error', function (e) {
             var isScript = (e instanceof ErrorEvent) || (e.target && e.target.tagName === 'SCRIPT');
-            if (isScript && !window.__sceneReady) window.__showLoadError('加载失败：' + (e.message || '脚本无法加载'));
+            if (isScript && !window.__sceneReady) window.__showLoadError(I18N.t('errLoad') + (e.message || I18N.t('errScript')));
         }, true);
         setTimeout(function () {
-            if (!window.__sceneReady) window.__showLoadError('加载时间过长，可能无法访问 cdn.jsdelivr.net。');
+            if (!window.__sceneReady) window.__showLoadError(I18N.t('errSlow'));
         }, 15000);
     </script>
 
@@ -315,15 +485,17 @@
                 accentRed: 0x990000,     
             },
             particles: {
-                count: IS_MOBILE ? 350 : (IS_TABLET ? 450 : 600),
-                dustCount: IS_MOBILE ? 300 : (IS_TABLET ? 500 : 800),
-                treeHeight: 20,  
-                treeRadius: 6.5    
+                // 粒子数量再 +30%（共约 +69%），粒子再缩小 10%（原尺寸的 63%），整棵树放大 50%
+                count: IS_MOBILE ? 592 : (IS_TABLET ? 761 : 1014),
+                dustCount: IS_MOBILE ? 507 : (IS_TABLET ? 845 : 1352),
+                sizeScale: 0.63,
+                treeHeight: 30,
+                treeRadius: 9.75
             },
             camera: {
-                z: 55,
-                minZ: 25,
-                maxZ: 80
+                z: 64,
+                minZ: 30,
+                maxZ: 100
             },
             snow: {
                 enabled: true,
@@ -351,8 +523,70 @@
             },
             snow: CONFIG.snow.enabled,
             cameraZoom: CONFIG.camera.z,
-            lastGesture: { type: null, time: 0 }
+            lastGesture: { type: null, time: 0 },
+            thumbsUp: { held: false, lastSeen: 0 },
+            statusKey: 'stPreparing'
         };
+
+        // --- 灯光配色主题 ---
+        const THEMES = {
+            gold: {
+                ui: '#d4af37', uiRgb: '212, 175, 55', glow: 'rgba(252, 238, 167, 0.6)', titleTo: '#eebb66',
+                metal: 0xffd966, metalEmissive: 0x443300,
+                base: 0x03180a, baseEmissive: 0x002200,
+                accent: 0x990000, accentEmissive: 0x330000,
+                star: 0xffdd88, starEmissive: 0xffaa00,
+                dust: 0xffeebb, inner: 0xffaa00, spotA: 0xffcc66, spotB: 0x6688ff, fill: 0xffeebb,
+                gifts: [0xaa1111, 0x0d5c2a, 0xd4af37, 0xf2f2f2]
+            },
+            purple: {
+                ui: '#b98cff', uiRgb: '185, 140, 255', glow: 'rgba(210, 180, 255, 0.6)', titleTo: '#c9a0ff',
+                metal: 0xd2b0ff, metalEmissive: 0x2a0a55,
+                base: 0x14062e, baseEmissive: 0x0c0024,
+                accent: 0x8a2be2, accentEmissive: 0x2a0050,
+                star: 0xf0ddff, starEmissive: 0xaa66ff,
+                dust: 0xe6ccff, inner: 0xaa66ff, spotA: 0xd9b3ff, spotB: 0x6655ff, fill: 0xeeddff,
+                gifts: [0x6a1fb0, 0xc0a0ff, 0xe8e0ff, 0x3a0f70]
+            },
+            pink: {
+                ui: '#ff8fc0', uiRgb: '255, 143, 192', glow: 'rgba(255, 190, 220, 0.6)', titleTo: '#ffa8cc',
+                metal: 0xffc2dc, metalEmissive: 0x44102a,
+                base: 0x2a0616, baseEmissive: 0x1a0010,
+                accent: 0xff3d7f, accentEmissive: 0x400018,
+                star: 0xffe0ee, starEmissive: 0xff6fa8,
+                dust: 0xffd6e8, inner: 0xff6fa8, spotA: 0xffc0dd, spotB: 0xaa77ff, fill: 0xffe6f0,
+                gifts: [0xff5c9a, 0xffffff, 0xffb3d1, 0xc2185b]
+            },
+            ice: {
+                ui: '#8fd8ff', uiRgb: '143, 216, 255', glow: 'rgba(190, 235, 255, 0.6)', titleTo: '#a8e2ff',
+                metal: 0xc8ecff, metalEmissive: 0x0a2a44,
+                base: 0x041a2e, baseEmissive: 0x001a2e,
+                accent: 0xe8f8ff, accentEmissive: 0x103040,
+                star: 0xeefaff, starEmissive: 0x66ccff,
+                dust: 0xdff4ff, inner: 0x66ccff, spotA: 0xcfeeff, spotB: 0x4477ff, fill: 0xe6f6ff,
+                gifts: [0x3a8fd8, 0xffffff, 0x9fd8ff, 0x1a4f8a]
+            }
+        };
+        const MATS = {};
+        const LIGHTS = {};
+
+        // --- 装饰类型（可多选） ---
+        const DECO_KEYS = ['gifts', 'cane', 'bell', 'snowman', 'rudolph', 'santa', 'ginger', 'stocking', 'hat'];
+        const DEFAULT_DECOS = ['gifts', 'cane', 'bell'];
+        const loadPref = (k, fallback) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } };
+        const savePref = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+        let currentTheme = THEMES[loadPref('xmas.theme', 'gold')] ? loadPref('xmas.theme', 'gold') : 'gold';
+        let selectedDecos = new Set(loadPref('xmas.decos', DEFAULT_DECOS).filter(k => DECO_KEYS.includes(k)));
+        let decoGroup;
+
+        // --- 亮度（低 / 中 / 高），中 = 原本的亮度 ---
+        const BRIGHTNESS = {
+            low:    { exposure: 1.1, bloom: 0.2 },
+            medium: { exposure: 2.2, bloom: 0.45 },
+            high:   { exposure: 3.8, bloom: 0.85 }
+        };
+        let currentBrightness = BRIGHTNESS[loadPref('xmas.brightness', 'medium')] ? loadPref('xmas.brightness', 'medium') : 'medium';
+        let bloomPass;
 
         let scene, camera, renderer, composer;
         let mainGroup, snowGroup; 
@@ -373,9 +607,14 @@
             createDust();
             createSnow();
             createDefaultPhotos();
+            applyTheme(currentTheme);
+            rebuildDecorations();
             setupPostProcessing();
+            applyBrightness(currentBrightness);
             setupEvents();
             applyResponsiveCamera();
+            I18N.listeners.push(() => setStatus(STATE.statusKey));
+            setStatus(STATE.statusKey);
             animate();
 
             // 场景已就绪：立即隐藏加载页，不再等待摄像头 / 手势模型
@@ -395,13 +634,14 @@
         function applyResponsiveCamera() {
             const aspect = window.innerWidth / window.innerHeight;
             camera.aspect = aspect;
-            camera.fov = aspect < 1 ? Math.min(50, 42 + (1 - aspect) * 14) : 42;
+            camera.fov = aspect < 1 ? Math.min(58, 42 + (1 - aspect) * 30) : 42;
             camera.updateProjectionMatrix();
         }
 
-        function setStatus(text) {
+        function setStatus(key) {
+            STATE.statusKey = key;
             const el = document.getElementById('gesture-status');
-            if (el) el.textContent = text;
+            if (el) el.textContent = I18N.t(key);
         }
 
         function setMode(mode) {
@@ -439,6 +679,7 @@
             container.appendChild(renderer.domElement);
 
             mainGroup = new THREE.Group();
+            mainGroup.position.y = -1;   // 树放大后稍微下移，避开顶部标题和底部按钮
             snowGroup = new THREE.Group();
             scene.add(mainGroup);
             scene.add(snowGroup);
@@ -453,28 +694,32 @@
             const ambient = new THREE.AmbientLight(0xffffff, 0.6);
             scene.add(ambient);
 
-            const innerLight = new THREE.PointLight(0xffaa00, 2, 20);
-            innerLight.position.set(0, 5, 0);
+            const innerLight = new THREE.PointLight(0xffaa00, 3, 30);
+            innerLight.position.set(0, 6, 0);
             mainGroup.add(innerLight);
+            LIGHTS.inner = innerLight;
 
             const spotGold = new THREE.SpotLight(0xffcc66, 1200);
+            LIGHTS.spotA = spotGold;
             spotGold.position.set(30, 40, 40);
             spotGold.angle = 0.5;
             spotGold.penumbra = 0.5;
             scene.add(spotGold);
 
             const spotBlue = new THREE.SpotLight(0x6688ff, 600);
+            LIGHTS.spotB = spotBlue;
             spotBlue.position.set(-30, 20, -30);
             scene.add(spotBlue);
             
             const fill = new THREE.DirectionalLight(0xffeebb, 0.8);
             fill.position.set(0, 0, 50);
             scene.add(fill);
+            LIGHTS.fill = fill;
         }
 
         function setupPostProcessing() {
             const renderScene = new RenderPass(scene, camera);
-            const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 1.5, 0.4, 0.85);
+            bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 1.5, 0.4, 0.85);
             bloomPass.threshold = 0.7; 
             bloomPass.strength = 0.45; 
             bloomPass.radius = 0.4;
@@ -606,7 +851,7 @@
                 if (mode === 'SCATTER') target = this.posScatter;
                 else if (mode === 'FOCUS') {
                     if (this.mesh === focusTargetMesh) {
-                        const desiredWorldPos = new THREE.Vector3(0, 2, 35);
+                        const desiredWorldPos = new THREE.Vector3(0, 2, camera.position.z - 20);
                         const invMatrix = new THREE.Matrix4().copy(mainGroup.matrixWorld).invert();
                         target = desiredWorldPos.applyMatrix4(invMatrix);
                     } else {
@@ -655,7 +900,7 @@
             ]);
             const candyGeo = new THREE.TubeGeometry(curve, 16, 0.08, 8, false);
 
-            const goldMat = new THREE.MeshStandardMaterial({
+            const goldMat = MATS.gold = new THREE.MeshStandardMaterial({
                 color: CONFIG.colors.champagneGold,
                 metalness: 1.0, roughness: 0.1,
                 envMapIntensity: 2.0, 
@@ -663,20 +908,21 @@
                 emissiveIntensity: 0.3
             });
 
-            const greenMat = new THREE.MeshStandardMaterial({
+            const greenMat = MATS.base = new THREE.MeshStandardMaterial({
                 color: CONFIG.colors.deepGreen,
                 metalness: 0.2, roughness: 0.8,
                 emissive: 0x002200,
                 emissiveIntensity: 0.2 
             });
 
-            const redMat = new THREE.MeshPhysicalMaterial({
+            const redMat = MATS.accent = new THREE.MeshPhysicalMaterial({
                 color: CONFIG.colors.accentRed,
                 metalness: 0.3, roughness: 0.2, clearcoat: 1.0,
                 emissive: 0x330000
             });
             
-            const candyMat = new THREE.MeshStandardMaterial({ map: caneTexture, roughness: 0.4 });
+            MATS.candy = new THREE.MeshStandardMaterial({ map: caneTexture, roughness: 0.4 });
+            MATS.candyGeo = candyGeo;
 
             for (let i = 0; i < CONFIG.particles.count; i++) {
                 const rand = Math.random();
@@ -691,15 +937,13 @@
                 } else if (rand < 0.92) {
                     mesh = new THREE.Mesh(sphereGeo, goldMat);
                     type = 'GOLD_SPHERE';
-                } else if (rand < 0.97) {
+                } else {
                     mesh = new THREE.Mesh(sphereGeo, redMat);
                     type = 'RED';
-                } else {
-                    mesh = new THREE.Mesh(candyGeo, candyMat);
-                    type = 'CANE';
                 }
+                // 拐杖糖改为「装饰」里的可选项
 
-                const s = 0.4 + Math.random() * 0.5;
+                const s = (0.4 + Math.random() * 0.5) * CONFIG.particles.sizeScale;
                 mesh.scale.set(s,s,s);
                 mesh.rotation.set(Math.random()*6, Math.random()*6, Math.random()*6);
                 
@@ -707,25 +951,27 @@
                 particleSystem.push(new Particle(mesh, type, false));
             }
 
-            const starGeo = new THREE.OctahedronGeometry(1.2, 0);
-            const starMat = new THREE.MeshStandardMaterial({
+            const starGeo = new THREE.OctahedronGeometry(1.8, 0);
+            const starMat = MATS.star = new THREE.MeshStandardMaterial({
                 color: 0xffdd88, emissive: 0xffaa00, emissiveIntensity: 1.0,
                 metalness: 1.0, roughness: 0
             });
             const star = new THREE.Mesh(starGeo, starMat);
-            star.position.set(0, CONFIG.particles.treeHeight/2 + 1.2, 0);
+            star.position.set(0, CONFIG.particles.treeHeight/2 + 1.8, 0);
             mainGroup.add(star);
             
             mainGroup.add(photoMeshGroup);
+            decoGroup = new THREE.Group();
+            mainGroup.add(decoGroup);
         }
 
         function createDust() {
             const geo = new THREE.TetrahedronGeometry(0.08, 0);
-            const mat = new THREE.MeshBasicMaterial({ color: 0xffeebb, transparent: true, opacity: 0.8 });
+            const mat = MATS.dust = new THREE.MeshBasicMaterial({ color: 0xffeebb, transparent: true, opacity: 0.8 });
             
             for(let i=0; i<CONFIG.particles.dustCount; i++) {
                  const mesh = new THREE.Mesh(geo, mat);
-                 mesh.scale.setScalar(0.5 + Math.random());
+                 mesh.scale.setScalar((0.5 + Math.random()) * CONFIG.particles.sizeScale);
                  mainGroup.add(mesh);
                  particleSystem.push(new Particle(mesh, 'DUST', true));
             }
@@ -749,8 +995,7 @@
 
         function addPhotoToScene(texture) {
             const frameGeo = new THREE.BoxGeometry(1.4, 1.4, 0.05);
-            const frameMat = new THREE.MeshStandardMaterial({ color: CONFIG.colors.champagneGold, metalness: 1.0, roughness: 0.1 });
-            const frame = new THREE.Mesh(frameGeo, frameMat);
+            const frame = new THREE.Mesh(frameGeo, MATS.gold);
 
             const photoGeo = new THREE.PlaneGeometry(1.2, 1.2);
             const photoMat = new THREE.MeshBasicMaterial({ map: texture });
@@ -768,6 +1013,208 @@
             particleSystem.push(new Particle(group, 'PHOTO', false));
         }
         
+        // ================= 灯光配色 =================
+        function applyTheme(name) {
+            const th = THEMES[name] || THEMES.gold;
+            currentTheme = THEMES[name] ? name : 'gold';
+            MATS.gold.color.setHex(th.metal); MATS.gold.emissive.setHex(th.metalEmissive);
+            MATS.base.color.setHex(th.base); MATS.base.emissive.setHex(th.baseEmissive);
+            MATS.accent.color.setHex(th.accent); MATS.accent.emissive.setHex(th.accentEmissive);
+            MATS.star.color.setHex(th.star); MATS.star.emissive.setHex(th.starEmissive);
+            MATS.dust.color.setHex(th.dust);
+            LIGHTS.inner.color.setHex(th.inner);
+            LIGHTS.spotA.color.setHex(th.spotA);
+            LIGHTS.spotB.color.setHex(th.spotB);
+            LIGHTS.fill.color.setHex(th.fill);
+            (MATS.gifts || []).forEach((m, i) => m.color.setHex(th.gifts[i % th.gifts.length]));
+            const root = document.documentElement.style;
+            root.setProperty('--accent', th.ui);
+            root.setProperty('--accent-rgb', th.uiRgb);
+            root.setProperty('--glow', th.glow);
+            root.setProperty('--title-to', th.titleTo);
+            document.querySelectorAll('[data-theme]').forEach(b => b.classList.toggle('active', b.dataset.theme === currentTheme));
+            savePref('xmas.theme', currentTheme);
+        }
+
+        function applyBrightness(level) {
+            currentBrightness = BRIGHTNESS[level] ? level : 'medium';
+            const b = BRIGHTNESS[currentBrightness];
+            renderer.toneMappingExposure = b.exposure;
+            if (bloomPass) bloomPass.strength = b.bloom;
+            document.querySelectorAll('[data-bright]').forEach(el => el.classList.toggle('active', el.dataset.bright === currentBrightness));
+            savePref('xmas.brightness', currentBrightness);
+        }
+
+        // ================= 装饰 =================
+        // 卡通装饰用 canvas 画成贴图（Sprite，始终面向镜头），礼物 / 拐杖糖为 3D 模型
+        const decoTextures = {};
+        function makeSpriteTexture(key, draw) {
+            if (decoTextures[key]) return decoTextures[key];
+            const c = document.createElement('canvas');
+            c.width = c.height = 128;
+            const g = c.getContext('2d');
+            g.lineJoin = g.lineCap = 'round';
+            draw(g);
+            const tex = new THREE.CanvasTexture(c);
+            tex.colorSpace = THREE.SRGBColorSpace;
+            return (decoTextures[key] = tex);
+        }
+        const circle = (g, x, y, r, fill) => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = fill; g.fill(); };
+
+        const DRAW = {
+            snowman(g) {
+                circle(g, 64, 92, 30, '#f4f8ff'); circle(g, 64, 50, 22, '#ffffff');
+                g.fillStyle = '#d23030'; g.fillRect(40, 66, 48, 9);                      // 围巾
+                g.fillRect(70, 66, 9, 22);
+                g.fillStyle = '#1b1b1b'; g.fillRect(46, 24, 36, 6); g.fillRect(52, 4, 24, 22); // 帽子
+                circle(g, 57, 46, 3, '#1b1b1b'); circle(g, 71, 46, 3, '#1b1b1b');        // 眼睛
+                g.beginPath(); g.moveTo(63, 52); g.lineTo(84, 56); g.lineTo(63, 57); g.fillStyle = '#ff8c1a'; g.fill(); // 胡萝卜鼻
+                circle(g, 64, 86, 3, '#1b1b1b'); circle(g, 64, 98, 3, '#1b1b1b');
+            },
+            rudolph(g) {
+                g.strokeStyle = '#7a4a22'; g.lineWidth = 6;                              // 鹿角
+                [[1, 0], [-1, 0]].forEach(([d]) => {
+                    g.beginPath(); g.moveTo(64 + d * 14, 36); g.lineTo(64 + d * 30, 8);
+                    g.moveTo(64 + d * 24, 18); g.lineTo(64 + d * 40, 16);
+                    g.moveTo(64 + d * 27, 13); g.lineTo(64 + d * 22, 2); g.stroke();
+                });
+                g.fillStyle = '#9a6234';
+                g.beginPath(); g.ellipse(38, 46, 12, 6, -0.5, 0, Math.PI * 2); g.fill();  // 耳朵
+                g.beginPath(); g.ellipse(90, 46, 12, 6, 0.5, 0, Math.PI * 2); g.fill();
+                g.beginPath(); g.ellipse(64, 66, 26, 32, 0, 0, Math.PI * 2); g.fill();   // 头
+                g.fillStyle = '#c99a6b'; g.beginPath(); g.ellipse(64, 86, 18, 14, 0, 0, Math.PI * 2); g.fill(); // 口鼻
+                circle(g, 54, 58, 4, '#1b1b1b'); circle(g, 74, 58, 4, '#1b1b1b');
+                circle(g, 64, 80, 12, '#ff1a1a'); circle(g, 60, 76, 4, '#ff9a9a');       // 红鼻子
+            },
+            santa(g) {
+                g.beginPath(); g.moveTo(28, 50); g.quadraticCurveTo(64, -10, 104, 40); g.lineTo(100, 50); g.fillStyle = '#d42020'; g.fill(); // 帽子
+                circle(g, 106, 40, 9, '#ffffff');
+                circle(g, 64, 66, 26, '#ffd2b0');                                         // 脸
+                g.fillStyle = '#ffffff'; g.fillRect(30, 44, 68, 12);                     // 帽檐
+                g.beginPath(); g.arc(64, 78, 30, 0, Math.PI); g.lineTo(34, 78); g.fill(); // 胡子
+                g.beginPath(); g.ellipse(64, 76, 16, 6, 0, 0, Math.PI * 2); g.fill();
+                circle(g, 55, 64, 3.5, '#1b1b1b'); circle(g, 73, 64, 3.5, '#1b1b1b');
+                circle(g, 64, 72, 5, '#ff8a80');
+            },
+            ginger(g) {
+                g.strokeStyle = '#b8682f'; g.lineWidth = 22;
+                g.beginPath(); g.moveTo(30, 58); g.lineTo(98, 58); g.stroke();           // 手臂
+                g.beginPath(); g.moveTo(64, 60); g.lineTo(42, 112); g.moveTo(64, 60); g.lineTo(86, 112); g.stroke(); // 腿
+                g.fillStyle = '#b8682f'; g.beginPath(); g.ellipse(64, 72, 20, 26, 0, 0, Math.PI * 2); g.fill();
+                circle(g, 64, 30, 20, '#b8682f');                                         // 头
+                g.strokeStyle = '#ffffff'; g.lineWidth = 3;
+                g.beginPath(); g.arc(64, 32, 9, 0.2, Math.PI - 0.2); g.stroke();          // 笑脸
+                [[24, 52, 34, 64], [94, 52, 104, 64]].forEach(([a, b, c, d]) => {        // 糖霜
+                    g.beginPath(); g.moveTo(a, b); g.lineTo(a + 3, d); g.lineTo(c - 3, b); g.lineTo(c, d); g.stroke();
+                });
+                circle(g, 57, 25, 3, '#ffffff'); circle(g, 71, 25, 3, '#ffffff');
+                circle(g, 64, 62, 4, '#e53935'); circle(g, 64, 76, 4, '#43a047'); circle(g, 64, 90, 4, '#e53935');
+            },
+            stocking(g) {
+                g.beginPath(); g.moveTo(44, 30); g.lineTo(80, 30); g.lineTo(80, 78);
+                g.quadraticCurveTo(80, 112, 46, 112); g.quadraticCurveTo(22, 112, 24, 94);
+                g.quadraticCurveTo(26, 82, 44, 80); g.closePath(); g.fillStyle = '#d42020'; g.fill();
+                g.fillStyle = '#2e7d32'; g.fillRect(44, 56, 36, 8); g.fillRect(44, 72, 36, 6);
+                g.fillStyle = '#ffffff'; g.fillRect(38, 14, 48, 20);                     // 白色袜口
+                circle(g, 40, 24, 9, '#ffffff'); circle(g, 84, 24, 9, '#ffffff');
+            },
+            hat(g) {
+                g.beginPath(); g.moveTo(22, 92); g.quadraticCurveTo(50, 10, 100, 22); g.quadraticCurveTo(84, 50, 106, 92);
+                g.closePath(); g.fillStyle = '#d42020'; g.fill();
+                g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect ? g.roundRect(14, 86, 100, 24, 12) : g.rect(14, 86, 100, 24); g.fill();
+                circle(g, 102, 22, 13, '#ffffff');
+            },
+            bell(g) {
+                const grd = g.createLinearGradient(30, 0, 98, 0);
+                grd.addColorStop(0, '#b8860b'); grd.addColorStop(0.45, '#ffe680'); grd.addColorStop(1, '#a87400');
+                g.beginPath(); g.moveTo(64, 22); g.bezierCurveTo(30, 22, 40, 80, 20, 96); g.lineTo(108, 96);
+                g.bezierCurveTo(88, 80, 98, 22, 64, 22); g.fillStyle = grd; g.fill();
+                circle(g, 64, 104, 10, '#c89400');                                        // 铃舌
+                g.fillStyle = '#d42020';                                                  // 蝴蝶结
+                g.beginPath(); g.moveTo(64, 20); g.lineTo(40, 8); g.lineTo(42, 30); g.closePath(); g.fill();
+                g.beginPath(); g.moveTo(64, 20); g.lineTo(88, 8); g.lineTo(86, 30); g.closePath(); g.fill();
+                circle(g, 64, 20, 6, '#ff3d3d');
+            }
+        };
+
+        function makeGift(scale) {
+            if (!MATS.gifts) {
+                MATS.gifts = THEMES[currentTheme].gifts.map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.45, metalness: 0.2 }));
+                MATS.giftBox = new THREE.BoxGeometry(1, 1, 1);
+                MATS.ribbonA = new THREE.BoxGeometry(1.04, 1.04, 0.18);
+                MATS.ribbonB = new THREE.BoxGeometry(0.18, 1.04, 1.04);
+                MATS.bow = new THREE.TorusGeometry(0.16, 0.06, 8, 16);
+            }
+            const g = new THREE.Group();
+            g.add(new THREE.Mesh(MATS.giftBox, MATS.gifts[Math.floor(Math.random() * MATS.gifts.length)]));
+            g.add(new THREE.Mesh(MATS.ribbonA, MATS.gold));
+            g.add(new THREE.Mesh(MATS.ribbonB, MATS.gold));
+            const b1 = new THREE.Mesh(MATS.bow, MATS.gold); b1.position.set(-0.14, 0.58, 0); b1.rotation.y = Math.PI / 2;
+            const b2 = b1.clone(); b2.position.x = 0.14;
+            g.add(b1, b2);
+            g.scale.setScalar(scale);
+            return g;
+        }
+
+        function makeDecoMesh(key) {
+            if (key === 'gifts') return makeGift(0.55 + Math.random() * 0.2);
+            if (key === 'cane') {
+                const m = new THREE.Mesh(MATS.candyGeo, MATS.candy);
+                m.scale.setScalar(1.3 + Math.random() * 0.4);
+                return m;
+            }
+            const mat = new THREE.SpriteMaterial({ map: makeSpriteTexture(key, DRAW[key]), transparent: true, toneMapped: false, depthWrite: false });
+            const sp = new THREE.Sprite(mat);
+            sp.scale.setScalar(1.3 + Math.random() * 0.3);
+            return sp;
+        }
+
+        // 把装饰放在树的外表面（不被粒子挡住）
+        function placeOnTreeSurface(p) {
+            const h = CONFIG.particles.treeHeight;
+            const t = 0.06 + Math.random() * 0.8;
+            const rMax = Math.max(0.8, CONFIG.particles.treeRadius * (1 - t));
+            const a = Math.random() * Math.PI * 2;
+            const r = rMax * (1.02 + Math.random() * 0.12);
+            p.posTree.set(Math.cos(a) * r, t * h - h / 2, Math.sin(a) * r);
+        }
+
+        function rebuildDecorations() {
+            particleSystem = particleSystem.filter(p => !p.isDeco);
+            decoGroup.clear();
+            const perType = IS_MOBILE ? 9 : 14;
+            selectedDecos.forEach(key => {
+                for (let i = 0; i < perType; i++) {
+                    const mesh = makeDecoMesh(key);
+                    decoGroup.add(mesh);
+                    const p = new Particle(mesh, 'DECO', false);
+                    p.isDeco = true;
+                    placeOnTreeSurface(p);
+                    mesh.position.copy(p.posTree);
+                    particleSystem.push(p);
+                }
+                if (key === 'gifts') {
+                    // 树下的礼物堆
+                    const baseY = -CONFIG.particles.treeHeight / 2 - 0.4;
+                    const pile = IS_MOBILE ? 8 : 12;
+                    for (let i = 0; i < pile; i++) {
+                        const s = 1.4 + Math.random() * 1.2;
+                        const mesh = makeGift(s);
+                        decoGroup.add(mesh);
+                        const p = new Particle(mesh, 'DECO', false);
+                        p.isDeco = true;
+                        const a = (i / pile) * Math.PI * 2 + Math.random() * 0.4;
+                        const r = 4 + Math.random() * 5;
+                        p.posTree.set(Math.cos(a) * r, baseY + s / 2 - 0.6, Math.sin(a) * r);
+                        mesh.position.copy(p.posTree);
+                        particleSystem.push(p);
+                    }
+                }
+            });
+            document.querySelectorAll('[data-deco]').forEach(b => b.classList.toggle('active', selectedDecos.has(b.dataset.deco)));
+            savePref('xmas.decos', [...selectedDecos]);
+        }
+
         function handleImageUpload(e) {
             const files = e.target.files;
             if(!files.length) return;
@@ -788,8 +1235,7 @@
             if (!handLandmarker) { initMediaPipe(); return; }
             currentCameraFacing = currentCameraFacing === 'environment' ? 'user' : 'environment';
             const ok = await initCameraStream();
-            setStatus(ok ? (currentCameraFacing === 'user' ? '✋ 手势识别中（前置）' : '✋ 手势识别中（后置）')
-                         : '⚠️ 无法打开摄像头，点此重试');
+            setStatus(ok ? (currentCameraFacing === 'user' ? 'stActiveFront' : 'stActiveBack') : 'stCamFail');
         }
 
         // 依次尝试：指定方向 → 另一方向 → 任意摄像头。不再无限递归。返回是否成功。
@@ -835,12 +1281,12 @@
             video = document.getElementById('webcam');
             try {
                 if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
-                    setStatus('👆 用触摸 / 鼠标控制（手势需 HTTPS）');
+                    setStatus('stNeedHttps');
                     return;
                 }
 
                 if (!handLandmarker) {
-                    setStatus('✋ 正在加载手势模型…');
+                    setStatus('stLoadingModel');
                     const { FilesetResolver, HandLandmarker } = await withTimeout(
                         import('@mediapipe/tasks-vision'), 20000, '手势库加载');
                     const vision = await withTimeout(FilesetResolver.forVisionTasks(
@@ -860,20 +1306,20 @@
                     }
                 }
 
-                setStatus('📷 请允许使用摄像头…');
+                setStatus('stAllowCam');
                 const ok = await initCameraStream();
                 if (!ok) {
-                    setStatus('⚠️ 摄像头不可用，点此重试');
+                    setStatus('stCamFail');
                     return;
                 }
-                setStatus('✋ 手势识别中');
+                setStatus('stActive');
                 if (!predicting) {
                     predicting = true;
                     predictWebcam();
                 }
             } catch (err) {
                 console.warn('手势识别初始化失败:', err);
-                setStatus('⚠️ 手势加载失败，点此重试');
+                setStatus('stLoadFail');
             } finally {
                 mediaPipeStarting = false;
             }
@@ -1010,15 +1456,22 @@
                 const callGesture = isCallGesture(lm);
                 const isWaving = STATE.hand.movement > 0.15 && curledCount <= 1; // 挥手动作（快速移动且手指张开）
                 
-                // 手势处理（带冷却机制）
-                if (canProcessGesture) {
-                    // 点赞手势：切换雪花效果
-                    if (thumbsUp) {
+                // 点赞手势：切换雪花效果
+                // 每次比出 👍 只切换一次；手势放下（约 0.4 秒内未再检测到）后，才能再次切换
+                if (thumbsUp) {
+                    STATE.thumbsUp.lastSeen = now;
+                    if (!STATE.thumbsUp.held) {
+                        STATE.thumbsUp.held = true;
                         setSnow(!STATE.snow);
                         STATE.lastGesture = { type: 'THUMBS_UP', time: now };
                         return;
                     }
-                    
+                } else {
+                    releaseThumbsUp(now);
+                }
+
+                // 手势处理（带冷却机制）
+                if (canProcessGesture) {
                     // 打电话手势：放大
                     if (callGesture) {
                         STATE.cameraZoom = Math.max(CONFIG.camera.minZ, STATE.cameraZoom - 5);
@@ -1050,6 +1503,14 @@
             } else {
                 // 未检测到手势时恢复树形状态
                 STATE.hand.detected = false;
+                releaseThumbsUp(now);
+            }
+        }
+
+        // 👍 消失超过 0.4 秒才算“放下”，避免识别偶尔丢一帧就被当成重新比出
+        function releaseThumbsUp(now) {
+            if (STATE.thumbsUp.held && now - STATE.thumbsUp.lastSeen > 400) {
+                STATE.thumbsUp.held = false;
             }
         }
 
@@ -1069,6 +1530,33 @@
             });
             document.getElementById('help-toggle').addEventListener('click', () => {
                 document.getElementById('gesture-hint').classList.toggle('hidden');
+            });
+
+            // 语言 / 灯光装饰面板
+            const langPanel = document.getElementById('lang-panel');
+            const themePanel = document.getElementById('theme-panel');
+            const togglePanel = (panel, other) => {
+                other.classList.add('hidden');
+                panel.classList.toggle('hidden');
+            };
+            document.getElementById('lang-toggle').addEventListener('click', () => togglePanel(langPanel, themePanel));
+            document.getElementById('theme-toggle').addEventListener('click', () => togglePanel(themePanel, langPanel));
+            document.querySelectorAll('[data-lang]').forEach(b =>
+                b.addEventListener('click', () => { I18N.set(b.dataset.lang); langPanel.classList.add('hidden'); }));
+            document.querySelectorAll('[data-theme]').forEach(b =>
+                b.addEventListener('click', () => applyTheme(b.dataset.theme)));
+            document.querySelectorAll('[data-bright]').forEach(b =>
+                b.addEventListener('click', () => applyBrightness(b.dataset.bright)));
+            document.querySelectorAll('[data-deco]').forEach(b =>
+                b.addEventListener('click', () => {
+                    const k = b.dataset.deco;
+                    if (selectedDecos.has(k)) selectedDecos.delete(k); else selectedDecos.add(k);
+                    rebuildDecorations();
+                }));
+            // 点击画面空白处收起面板
+            renderer.domElement.addEventListener('pointerdown', () => {
+                langPanel.classList.add('hidden');
+                themePanel.classList.add('hidden');
             });
             document.querySelectorAll('.mode-btn[data-mode]').forEach(btn =>
                 btn.addEventListener('click', () => setMode(btn.dataset.mode)));
@@ -1197,7 +1685,7 @@
             init();
         } catch (err) {
             console.error(err);
-            window.__showLoadError('初始化失败：' + err.message + '（设备可能不支持 WebGL）');
+            window.__showLoadError(I18N.t('errInit') + err.message + I18N.t('errWebgl'));
         }
     </script>
 </body>
