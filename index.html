@@ -326,6 +326,11 @@
             <button class="chip" data-bright="medium">🔆 <span data-i18n="brMed">中</span></button>
             <button class="chip" data-bright="high">☀️ <span data-i18n="brHigh">高</span></button>
         </div>
+        <h3 data-i18n="hSnow">雪花樣式</h3>
+        <div class="chip-grid" id="snow-chips">
+            <button class="chip" data-snowstyle="dots">• <span data-i18n="snDots">圓點雪</span></button>
+            <button class="chip" data-snowstyle="flakes">❅ ❆ <span data-i18n="snFlakes">雪花片</span></button>
+        </div>
         <h3 data-i18n="hDeco">裝飾（可多選）</h3>
         <div class="chip-grid" id="deco-chips">
             <button class="chip" data-deco="gifts">🎁 <span data-i18n="dGifts">經典禮物</span></button>
@@ -369,7 +374,7 @@
                     gOpen: '張開手掌 - 散開', gFist: '握拳 - 樹形', gOk: 'OK 手勢 - 聚焦相片',
                     gThumb: '讚好 - 開關雪花', gCall: '打電話手勢 - 放大', gWave: '揮手 - 縮小',
                     tStatus: '點擊開啟 / 重試手勢識別', tLang: '語言', tTheme: '燈光與裝飾', tHelp: '手勢說明', tCam: '切換前 / 後鏡頭',
-                    hLang: '語言', hTheme: '燈光配色', hDeco: '裝飾（可多選）', hBright: '亮度', brLow: '低', brMed: '中', brHigh: '高',
+                    hLang: '語言', hTheme: '燈光配色', hDeco: '裝飾（可多選）', hSnow: '雪花樣式', snDots: '圓點雪', snFlakes: '雪花片', hBright: '亮度', brLow: '低', brMed: '中', brHigh: '高',
                     thGold: '經典金光', thPurple: '紫晶', thPink: '粉櫻', thIce: '冰藍',
                     dGifts: '經典禮物', dCane: '拐杖糖', dBell: '鈴鐺', dSnowman: '雪人', dRudolph: '馴鹿魯道夫',
                     dSanta: '聖誕老人', dGinger: '薑餅人', dStocking: '聖誕襪', dHat: '聖誕帽',
@@ -386,7 +391,7 @@
                     gOpen: '张开手掌 - 散开', gFist: '握拳 - 树形', gOk: 'OK 手势 - 聚焦照片',
                     gThumb: '点赞 - 开关雪花', gCall: '打电话手势 - 放大', gWave: '挥手 - 缩小',
                     tStatus: '点击开启 / 重试手势识别', tLang: '语言', tTheme: '灯光与装饰', tHelp: '手势说明', tCam: '切换前 / 后摄像头',
-                    hLang: '语言', hTheme: '灯光配色', hDeco: '装饰（可多选）', hBright: '亮度', brLow: '低', brMed: '中', brHigh: '高',
+                    hLang: '语言', hTheme: '灯光配色', hDeco: '装饰（可多选）', hSnow: '雪花样式', snDots: '圆点雪', snFlakes: '雪花片', hBright: '亮度', brLow: '低', brMed: '中', brHigh: '高',
                     thGold: '经典金光', thPurple: '紫晶', thPink: '粉樱', thIce: '冰蓝',
                     dGifts: '经典礼物', dCane: '拐杖糖', dBell: '铃铛', dSnowman: '雪人', dRudolph: '驯鹿鲁道夫',
                     dSanta: '圣诞老人', dGinger: '姜饼人', dStocking: '圣诞袜', dHat: '圣诞帽',
@@ -403,7 +408,7 @@
                     gOpen: 'Open palm – scatter', gFist: 'Fist – tree', gOk: 'OK sign – show a photo',
                     gThumb: 'Thumbs up – snow on/off', gCall: 'Call sign – zoom in', gWave: 'Wave – zoom out',
                     tStatus: 'Tap to start / retry hand gestures', tLang: 'Language', tTheme: 'Lights & decorations', tHelp: 'Gesture guide', tCam: 'Switch front / back camera',
-                    hLang: 'Language', hTheme: 'Light colours', hDeco: 'Decorations (pick any)', hBright: 'Brightness', brLow: 'Low', brMed: 'Medium', brHigh: 'High',
+                    hLang: 'Language', hTheme: 'Light colours', hDeco: 'Decorations (pick any)', hSnow: 'Snow style', snDots: 'Dots', snFlakes: 'Snowflakes', hBright: 'Brightness', brLow: 'Low', brMed: 'Medium', brHigh: 'High',
                     thGold: 'Classic gold', thPurple: 'Amethyst', thPink: 'Sakura pink', thIce: 'Ice blue',
                     dGifts: 'Gifts', dCane: 'Candy canes', dBell: 'Bells', dSnowman: 'Snowmen', dRudolph: 'Rudolph',
                     dSanta: 'Santa', dGinger: 'Gingerbread', dStocking: 'Stockings', dHat: 'Santa hats',
@@ -499,7 +504,8 @@
             },
             snow: {
                 enabled: true,
-                count: IS_MOBILE ? 800 : 1500
+                count: IS_MOBILE ? 960 : 1800,   // 雪量 +20%
+                speed: 1.2                        // 下落速度 +20%
             }
         };
 
@@ -587,6 +593,10 @@
         };
         let currentBrightness = BRIGHTNESS[loadPref('xmas.brightness', 'medium')] ? loadPref('xmas.brightness', 'medium') : 'medium';
         let bloomPass;
+
+        // --- 雪花样式：dots = 原本的圆点雪，flakes = ❅ ❆ 雪花片 ---
+        let snowStyle = loadPref('xmas.snowStyle', 'dots') === 'flakes' ? 'flakes' : 'dots';
+        const SNOW = { dots: [], flakes: [] };
 
         let scene, camera, renderer, composer;
         let mainGroup, snowGroup; 
@@ -747,29 +757,82 @@
             caneTexture.repeat.set(3, 3);
         }
 
-        // 创建雪花粒子
-        function createSnow() {
-            const geometry = new THREE.BufferGeometry();
-            const vertices = [];
-            
-            for (let i = 0; i < CONFIG.snow.count; i++) {
-                const x = (Math.random() - 0.5) * 100;
-                const y = (Math.random() - 0.5) * 100;
-                const z = (Math.random() - 0.5) * 100;
-                vertices.push(x, y, z);
+        // 随机生成一批雪的位置
+        function makeSnowGeometry(n) {
+            const vertices = new Float32Array(n * 3);
+            for (let i = 0; i < n * 3; i += 3) {
+                vertices[i] = (Math.random() - 0.5) * 100;
+                vertices[i + 1] = (Math.random() - 0.5) * 100;
+                vertices[i + 2] = (Math.random() - 0.5) * 100;
             }
-            
-            geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
-            
-            const material = new THREE.PointsMaterial({
-                color: 0xffffff,
-                size: 0.08,
-                transparent: true,
-                opacity: 0.8
+            const geometry = new THREE.BufferGeometry();
+            geometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3));
+            return geometry;
+        }
+
+        // 用 canvas 画六角雪花贴图：variant 0 ≈ ❅（枝端分叉），variant 1 ≈ ❆（粗枝 + 人字纹）
+        function makeFlakeTexture(variant) {
+            const c = document.createElement('canvas');
+            c.width = c.height = 64;
+            const g = c.getContext('2d');
+            g.translate(32, 32);
+            g.strokeStyle = '#ffffff';
+            g.lineCap = 'round';
+            g.shadowColor = 'rgba(255,255,255,0.8)';
+            g.shadowBlur = 4;
+            for (let k = 0; k < 6; k++) {
+                g.save();
+                g.rotate(k * Math.PI / 3);
+                g.lineWidth = variant === 0 ? 3 : 4.5;
+                g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -26); g.stroke();
+                g.lineWidth = variant === 0 ? 2.5 : 3.5;
+                g.beginPath();
+                if (variant === 0) {
+                    // ❅：靠近末端的一对短分叉 + 末端小三叉
+                    g.moveTo(0, -16); g.lineTo(-7, -23);
+                    g.moveTo(0, -16); g.lineTo(7, -23);
+                    g.moveTo(0, -26); g.lineTo(-4, -30);
+                    g.moveTo(0, -26); g.lineTo(4, -30);
+                } else {
+                    // ❆：两组人字纹
+                    g.moveTo(-7, -9); g.lineTo(0, -14); g.lineTo(7, -9);
+                    g.moveTo(-7, -18); g.lineTo(0, -23); g.lineTo(7, -18);
+                }
+                g.stroke();
+                g.restore();
+            }
+            const tex = new THREE.CanvasTexture(c);
+            tex.colorSpace = THREE.SRGBColorSpace;
+            return tex;
+        }
+
+        // 创建雪：两种样式都预先建好，切换时只改可见性
+        function createSnow() {
+            const n = CONFIG.snow.count;
+            const dots = new THREE.Points(makeSnowGeometry(n), new THREE.PointsMaterial({
+                color: 0xffffff, size: 0.08, transparent: true, opacity: 0.8
+            }));
+            SNOW.dots = [dots];
+            snowGroup.add(dots);
+
+            SNOW.flakes = [0, 1].map(variant => {
+                const pts = new THREE.Points(makeSnowGeometry(Math.round(n / 2)), new THREE.PointsMaterial({
+                    map: makeFlakeTexture(variant), color: 0xffffff,
+                    size: IS_MOBILE ? 1.1 : 0.9, sizeAttenuation: true,
+                    transparent: true, opacity: 0.9, depthWrite: false
+                }));
+                snowGroup.add(pts);
+                return pts;
             });
-            
-            const snow = new THREE.Points(geometry, material);
-            snowGroup.add(snow);
+            setSnowStyle(snowStyle);
+        }
+
+        function setSnowStyle(style) {
+            snowStyle = style === 'flakes' ? 'flakes' : 'dots';
+            SNOW.dots.forEach(p => p.visible = snowStyle === 'dots');
+            SNOW.flakes.forEach(p => p.visible = snowStyle === 'flakes');
+            document.querySelectorAll('[data-snowstyle]').forEach(b => b.classList.toggle('active', b.dataset.snowstyle === snowStyle));
+            savePref('xmas.snowStyle', snowStyle);
         }
 
         // 更新雪花动画
@@ -778,29 +841,28 @@
                 snowGroup.visible = false;
                 return;
             }
-            
             snowGroup.visible = true;
-            const snow = snowGroup.children[0];
-            if (!snow) return;
-            
-            const positions = snow.geometry.attributes.position.array;
-            
-            for (let i = 0; i < positions.length; i += 3) {
-                // 雪花下落
-                positions[i + 1] -= dt * (0.5 + Math.random() * 1.5);
-                
-                // 雪花左右飘动
-                positions[i] += Math.sin(i * 0.1 + clock.elapsedTime * 2) * dt * 0.3;
-                
-                // 雪花超出边界后重置到顶部
-                if (positions[i + 1] < -50) {
-                    positions[i + 1] = 50;
-                    positions[i] = (Math.random() - 0.5) * 100;
-                    positions[i + 2] = (Math.random() - 0.5) * 100;
+
+            const speed = CONFIG.snow.speed;
+            const isFlake = snowStyle === 'flakes';
+            (isFlake ? SNOW.flakes : SNOW.dots).forEach(snow => {
+                const positions = snow.geometry.attributes.position.array;
+                for (let i = 0; i < positions.length; i += 3) {
+                    // 雪花下落（雪花片稍慢、飘得更明显）
+                    positions[i + 1] -= dt * (0.5 + Math.random() * 1.5) * speed * (isFlake ? 0.85 : 1);
+
+                    // 雪花左右飘动
+                    positions[i] += Math.sin(i * 0.1 + clock.elapsedTime * 2) * dt * (isFlake ? 0.6 : 0.3);
+
+                    // 雪花超出边界后重置到顶部
+                    if (positions[i + 1] < -50) {
+                        positions[i + 1] = 50;
+                        positions[i] = (Math.random() - 0.5) * 100;
+                        positions[i + 2] = (Math.random() - 0.5) * 100;
+                    }
                 }
-            }
-            
-            snow.geometry.attributes.position.needsUpdate = true;
+                snow.geometry.attributes.position.needsUpdate = true;
+            });
         }
 
         class Particle {
@@ -1547,6 +1609,8 @@
                 b.addEventListener('click', () => applyTheme(b.dataset.theme)));
             document.querySelectorAll('[data-bright]').forEach(b =>
                 b.addEventListener('click', () => applyBrightness(b.dataset.bright)));
+            document.querySelectorAll('[data-snowstyle]').forEach(b =>
+                b.addEventListener('click', () => { setSnowStyle(b.dataset.snowstyle); setSnow(true); }));
             document.querySelectorAll('[data-deco]').forEach(b =>
                 b.addEventListener('click', () => {
                     const k = b.dataset.deco;
