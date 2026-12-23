@@ -658,7 +658,11 @@
             STATE.mode = mode;
             if (mode === 'FOCUS') {
                 const photos = particleSystem.filter(p => p.type === 'PHOTO');
-                if (photos.length) STATE.focusTarget = photos[Math.floor(Math.random() * photos.length)].mesh;
+                if (photos.length) {
+                    // 依次展示：每次进入 / 再按「相片」显示下一张
+                    STATE.focusIndex = ((STATE.focusIndex ?? -1) + 1) % photos.length;
+                    STATE.focusTarget = photos[STATE.focusIndex].mesh;
+                }
             } else {
                 STATE.focusTarget = null;
             }
@@ -865,6 +869,15 @@
             });
         }
 
+        // 聚焦照片时，按照片比例放大到约占屏幕 60% 高 / 82% 宽（不挡标题和底部按钮）
+        function getFocusScale(mesh) {
+            const dist = 20;   // 聚焦时照片与镜头的距离（见 Particle.update）
+            const visH = 2 * dist * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+            const visW = visH * camera.aspect;
+            const w = mesh.userData.frameW || 1.4, h = mesh.userData.frameH || 1.4;
+            return Math.min(0.6 * visH / h, 0.82 * visW / w);
+        }
+
         class Particle {
             constructor(mesh, type, isDust = false) {
                 this.mesh = mesh;
@@ -945,7 +958,7 @@
                 } else if (mode === 'SCATTER' && this.type === 'PHOTO') {
                     s = this.baseScale * 2.5; 
                 } else if (mode === 'FOCUS') {
-                    if (this.mesh === focusTargetMesh) s = 4.5; 
+                    if (this.mesh === focusTargetMesh) s = getFocusScale(this.mesh); 
                     else s = this.baseScale * 0.8; 
                 }
                 
@@ -1055,18 +1068,31 @@
             addPhotoToScene(tex);
         }
 
-        function addPhotoToScene(texture) {
-            const frameGeo = new THREE.BoxGeometry(1.4, 1.4, 0.05);
+        // aspect = 宽 / 高；照片按原始比例显示，最长边固定为 1.2
+        function addPhotoToScene(texture, aspect = 1) {
+            const pw = aspect >= 1 ? 1.2 : 1.2 * aspect;
+            const ph = aspect >= 1 ? 1.2 / aspect : 1.2;
+            const border = 0.1;
+
+            const frameGeo = new THREE.BoxGeometry(pw + border * 2, ph + border * 2, 0.05);
             const frame = new THREE.Mesh(frameGeo, MATS.gold);
 
-            const photoGeo = new THREE.PlaneGeometry(1.2, 1.2);
-            const photoMat = new THREE.MeshBasicMaterial({ map: texture });
+            // 提高清晰度：各向异性过滤（斜看时不糊），不参与色调映射（颜色不发白、不失真）
+            texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+            texture.minFilter = THREE.LinearMipmapLinearFilter;
+            texture.magFilter = THREE.LinearFilter;
+            texture.needsUpdate = true;
+
+            const photoGeo = new THREE.PlaneGeometry(pw, ph);
+            const photoMat = new THREE.MeshBasicMaterial({ map: texture, toneMapped: false });
             const photo = new THREE.Mesh(photoGeo, photoMat);
             photo.position.z = 0.04;
 
             const group = new THREE.Group();
             group.add(frame);
             group.add(photo);
+            group.userData.frameW = pw + border * 2;
+            group.userData.frameH = ph + border * 2;
             
             const s = 0.8;
             group.scale.set(s,s,s);
@@ -1277,19 +1303,38 @@
             savePref('xmas.decos', [...selectedDecos]);
         }
 
+        // 上传照片：保留原始比例；只有超过设备显卡上限时才缩小（电脑最长边 4096，手机 2048）
         function handleImageUpload(e) {
             const files = e.target.files;
-            if(!files.length) return;
+            if (!files.length) return;
+            const maxSide = Math.min(renderer.capabilities.maxTextureSize, IS_MOBILE ? 2048 : 4096);
             Array.from(files).forEach(f => {
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    new THREE.TextureLoader().load(ev.target.result, (t) => {
-                        t.colorSpace = THREE.SRGBColorSpace;
-                        addPhotoToScene(t);
-                    });
-                }
-                reader.readAsDataURL(f);
+                const url = URL.createObjectURL(f);
+                const img = new Image();
+                img.onload = () => {
+                    const w = img.naturalWidth, h = img.naturalHeight;
+                    let source = img;
+                    const scale = Math.min(1, maxSide / Math.max(w, h));
+                    if (scale < 1) {
+                        const c = document.createElement('canvas');
+                        c.width = Math.round(w * scale);
+                        c.height = Math.round(h * scale);
+                        const g = c.getContext('2d');
+                        g.imageSmoothingEnabled = true;
+                        g.imageSmoothingQuality = 'high';
+                        g.drawImage(img, 0, 0, c.width, c.height);
+                        source = c;
+                    }
+                    const tex = source === img ? new THREE.Texture(img) : new THREE.CanvasTexture(source);
+                    tex.colorSpace = THREE.SRGBColorSpace;
+                    tex.needsUpdate = true;
+                    addPhotoToScene(tex, w / h);
+                    if (source !== img) URL.revokeObjectURL(url);
+                };
+                img.onerror = () => URL.revokeObjectURL(url);
+                img.src = url;
             });
+            e.target.value = '';   // 允许再次选择同一张照片
         }
 
         // --- 摄像头切换功能 ---
@@ -1742,6 +1787,11 @@
 
             particleSystem.forEach(p => p.update(dt, STATE.mode, STATE.focusTarget));
             updateSnow(dt);
+            // 聚焦照片时减弱光晕，避免照片的亮部被晕开变糊
+            if (bloomPass) {
+                const targetBloom = BRIGHTNESS[currentBrightness].bloom * (STATE.mode === 'FOCUS' ? 0.12 : 1);
+                bloomPass.strength += (targetBloom - bloomPass.strength) * Math.min(1, 4 * dt);
+            }
             composer.render();
         }
 
